@@ -1,0 +1,421 @@
+/*
+ * Generic overrides for the form block.
+ *
+ * blocks/form/form.css is the out of the box block CSS and is not edited. This file loads next to
+ * it (from head.html) and adds what a sheet form needs on top of it, the same way the adaptive
+ * forms block lays a form out:
+ *
+ *   - the form and every fieldset is a 12 column grid
+ *   - the author places each field with a column class in the Style column of the sheet:
+ *     col-12 (default), col-9, col-8, col-6, col-4, col-3 ... col-1.
+ *     First name and last name side by side are col-6 and col-6, email and zip code are
+ *     col-8 and col-4, an address is col-12. A fieldset takes a column class the same way, so
+ *     groups of fields can sit next to each other.
+ *   - on a phone every field takes the full width
+ *
+ * Nothing here names a form, a field or a site. Colors and fonts come from the site wide
+ * variables (--text-color, --dark-color, --light-color, --link-color, --link-hover-color,
+ * --main-accent-color, --text-light, --background-color ...), so a theme that sets those gets a
+ * matching form. A theme file (styles/luma-theme.css) sets the look and the page layouts.
+ *
+ * The selectors start with "main" (and "html main" where the out of the box rule is more
+ * specific) so these rules win over the out of the box ones whatever the load order.
+ */
+
+:root {
+  --form-gap: 24px; /* space between rows */
+  --form-input-height: auto;
+  --form-input-padding: 0.5em;
+  --form-radius: 4px; /* text fields and selects */
+  --form-button-padding: 14px 32px;
+  --form-button-radius: 4px;
+}
+
+/* ---- layout: a column grid for the form and for every fieldset ---- */
+
+main .form form,
+main .form fieldset {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--form-gap) 16px;
+  min-width: 0;
+  margin: 0;
+  border: none;
+  padding: 0;
+}
+
+main .form form > *,
+main .form fieldset > * {
+  grid-column: span 12;
+  min-width: 0;
+  margin: 0;
+}
+
+/* the out of the box block spaces fields with a top margin, the grid gap does that here */
+html main .form form > .field-wrapper + .field-wrapper,
+html main .form form fieldset .field-wrapper + .field-wrapper,
+html main .form form > .selection-wrapper + .selection-wrapper,
+html main .form form fieldset .selection-wrapper + .selection-wrapper {
+  margin-top: 0;
+}
+
+main .form .col-12 { grid-column: span 12; }
+main .form .col-11 { grid-column: span 11; }
+main .form .col-10 { grid-column: span 10; }
+main .form .col-9 { grid-column: span 9; }
+main .form .col-8 { grid-column: span 8; }
+main .form .col-7 { grid-column: span 7; }
+main .form .col-6 { grid-column: span 6; }
+main .form .col-5 { grid-column: span 5; }
+main .form .col-4 { grid-column: span 4; }
+main .form .col-3 { grid-column: span 3; }
+main .form .col-2 { grid-column: span 2; }
+main .form .col-1 { grid-column: span 1; }
+
+@media (width <= 600px) {
+  main .form .col-11,
+  main .form .col-10,
+  main .form .col-9,
+  main .form .col-8,
+  main .form .col-7,
+  main .form .col-6,
+  main .form .col-5,
+  main .form .col-4,
+  main .form .col-3,
+  main .form .col-2,
+  main .form .col-1 {
+    grid-column: span 12;
+  }
+}
+
+main .form .field-wrapper {
+  align-content: start;
+}
+
+/* a field of Type hidden only carries a value to the data layer, so it takes no space */
+main .form .hidden-wrapper {
+  display: none;
+}
+
+/* ---- labels, legends, headings ---- */
+
+main .form label,
+main .form fieldset > legend {
+  margin: 0 0 4px;
+  padding: 0;
+  color: var(--text-color);
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+}
+
+main .form .selection-wrapper label {
+  margin: 0;
+  font-weight: normal;
+  line-height: 1.35;
+}
+
+main .form label[data-required]::after {
+  margin-inline-start: 0.5ch;
+}
+
+main .form .heading-wrapper h2,
+main .form .heading-wrapper h3 {
+  margin: 0;
+  color: var(--text-color);
+  font-size: var(--heading-font-size-m);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+main .form .plaintext-wrapper p {
+  margin: 0;
+}
+
+/* ---- text fields, selects, text areas ---- */
+
+main .form input:not([type='radio'], [type='checkbox'], [type='hidden']),
+main .form select,
+main .form textarea {
+  max-width: none;
+  height: var(--form-input-height);
+  padding: var(--form-input-padding);
+  border: 1px solid var(--dark-color);
+  border-radius: var(--form-radius);
+  font-size: var(--body-font-size-s);
+  box-shadow: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+main .form textarea {
+  height: auto;
+}
+
+main .form select {
+  cursor: pointer;
+}
+
+main .form input:not([type='radio'], [type='checkbox'], [type='hidden']):hover,
+main .form select:hover,
+main .form textarea:hover {
+  border: 1px solid var(--text-color);
+}
+
+main .form input:not([type='radio'], [type='checkbox'], [type='hidden']):focus,
+main .form select:focus,
+main .form textarea:focus {
+  border: 1px solid var(--link-color);
+  outline: none;
+}
+
+/* ---- radios, checkboxes, toggles: the control first, then its label ---- */
+
+main .form .field-wrapper.selection-wrapper {
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+}
+
+main .form input[type='radio'],
+main .form input[type='checkbox']:not(.toggle) {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--link-color);
+}
+
+/* the toggle: the switch first, then the label (the DOM has the label first) */
+main .form .toggle-wrapper {
+  grid-auto-flow: row;
+  grid-template-columns: auto 1fr;
+}
+
+main .form .toggle-wrapper .switch {
+  order: -1;
+  flex-shrink: 0;
+  width: 44px;
+  height: 24px;
+}
+
+main .form .toggle-wrapper input {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+}
+
+main .form .toggle-wrapper .slider {
+  border-radius: 999px;
+}
+
+main .form .toggle-wrapper .slider::before {
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: auto;
+  height: auto;
+  aspect-ratio: 1;
+  transition: left 0.2s, transform 0.2s;
+}
+
+main .form .toggle-wrapper input:checked + .slider::before {
+  left: calc(100% - 2px);
+  transform: translateX(-100%);
+}
+
+main .form .toggle-wrapper input:focus + .slider {
+  outline: none;
+}
+
+main .form .toggle-wrapper input:focus-visible + .slider {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+}
+
+/* ---- buttons: Submit and link buttons (Back) ---- */
+
+/* the out of the box block caps a button at its content width on tablet and desktop */
+main .form .button {
+  max-width: none;
+}
+
+.form .button,
+.form button {
+  box-sizing: border-box;
+  display: inline-block;
+  justify-self: start;
+  max-width: none;
+  margin: 0;
+  padding: var(--form-button-padding);
+  border: 1px solid var(--main-accent-color);
+  border-radius: var(--form-button-radius);
+  background: var(--main-accent-color);
+  color: var(--text-light);
+  font-family: var(--heading-font-family);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+/* a link button (Back): the site wide rule for a.button:any-link is more specific than .form .button
+   and would take the padding, border and type size away */
+main .form a.button:any-link {
+  padding: var(--form-button-padding);
+  border: 1px solid var(--main-accent-color);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+main .form a.button.secondary:any-link {
+  border-color: var(--light-color);
+}
+
+.form .button:hover,
+.form button:hover {
+  border-color: var(--link-hover-color);
+  background: var(--link-hover-color);
+  color: var(--text-light);
+  text-decoration: none;
+}
+
+/* the site wide arrow that follows links is not wanted inside a form button */
+.form .button::after,
+.form button::after {
+  content: none;
+}
+
+.form .button.secondary {
+  border-color: var(--light-color);
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+.form .button.secondary:hover {
+  border-color: var(--light-color);
+  background: var(--background-color);
+  color: var(--text-color);
+  filter: brightness(0.97);
+}
+
+/* ---- the "or" divider and the alternative link under the form ---- */
+
+.form .form-alt {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.form .form-alt-divider {
+  position: relative;
+  margin: 24px 0 16px;
+  text-align: center;
+}
+
+.form .form-alt-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--light-color);
+}
+
+.form .form-alt-divider span {
+  position: relative;
+  display: inline-block;
+  padding: 0 16px;
+  background: var(--background-color);
+  color: var(--dark-color-opacity);
+  font-size: var(--body-font-size-s);
+  text-transform: uppercase;
+}
+
+.form .form-alt-link {
+  box-sizing: border-box;
+  display: inline-block;
+  width: 100%;
+  padding: var(--form-button-padding);
+  border: 2px solid var(--link-color);
+  border-radius: var(--form-button-radius);
+  color: var(--link-color);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.form .form-alt-link:hover {
+  background: var(--link-color);
+  color: var(--background-color);
+  text-decoration: none;
+}
+
+.form .form-alt-link::after {
+  content: none;
+}
+
+/* ---- success popup (shown after a submit when the block has a success-message row) ---- */
+
+.form-success-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 40%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.form-success-overlay.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.form-success-popup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 90%;
+  padding: 20px 24px;
+  border-radius: 12px;
+  background: #0d7d4a;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+}
+
+.form-success-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.form-success-icon::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  width: 8px;
+  height: 14px;
+  border: solid #0d7d4a;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.form-success-text {
+  margin: 0;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
