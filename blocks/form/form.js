@@ -1,5 +1,6 @@
 import createField from './form-fields.js';
 import { readBlockConfig, trackForm } from '../../scripts/aep-form.js';
+import { runPostSubmit } from '../../scripts/form-post-submit.js';
 
 async function createForm(formHref, submitHref) {
   const { pathname } = new URL(formHref);
@@ -66,7 +67,7 @@ function showSuccessPopup(message) {
   }, 3500);
 }
 
-async function handleSubmit(form) {
+async function handleSubmit(form, config = {}) {
   if (form.getAttribute('data-submitting') === 'true') return;
 
   const submit = form.querySelector('button[type="submit"]');
@@ -87,10 +88,11 @@ async function handleSubmit(form) {
       })
       : { ok: true };
     if (response.ok) {
-      if (form.dataset.successMessage) showSuccessPopup(form.dataset.successMessage);
-      if (form.dataset.confirmation) {
-        window.location.href = form.dataset.confirmation;
-      }
+      // after a successful submit: save the visitor, webhook, data sheet, message, redirect (scripts/form-post-submit.js).
+      // a confirmation page set in the form sheet still counts as the redirect
+      const settings = { ...config, redirect: config.redirect || form.dataset.confirmation || '' };
+      const { message } = await runPostSubmit({ config: settings, values: payload });
+      if (message) showSuccessPopup(message);
     } else {
       const error = await response.text();
       throw new Error(error);
@@ -115,8 +117,6 @@ export default async function decorate(block) {
 
   const config = readBlockConfig(block);
   const form = await createForm(formLink, submitLink);
-  if (config['success-message']) form.dataset.successMessage = config['success-message'];
-  if (config.redirect) form.dataset.confirmation = config.redirect;
   block.replaceChildren(form);
   if (config['alt-link']) {
     // optional "or" divider and a second link below the form (for example Create an account)
@@ -137,7 +137,7 @@ export default async function decorate(block) {
     const valid = form.checkValidity();
     if (valid) {
       tracking.submit();
-      handleSubmit(form);
+      handleSubmit(form, config);
     } else {
       const firstInvalidEl = form.querySelector(':invalid:not(fieldset)');
       if (firstInvalidEl) {
