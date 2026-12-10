@@ -116,6 +116,7 @@ export default async function decorate(block) {
   const config = readBlockConfig(block);
   const form = await createForm(formLink, submitLink);
   if (config['success-message']) form.dataset.successMessage = config['success-message'];
+  if (config.redirect) form.dataset.confirmation = config.redirect;
   block.replaceChildren(form);
   if (config['alt-link']) {
     // optional "or" divider and a second link below the form (for example Create an account)
