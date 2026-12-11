@@ -264,6 +264,7 @@ body.luma-theme .form.sign-in button {
 body.luma-theme main .section:has(.form.sign-in) {
   display: grid;
   grid-template-columns: 40% minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   align-items: start;
   max-width: none;
   margin: 0;
