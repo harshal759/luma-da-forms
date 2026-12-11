@@ -233,72 +233,79 @@
         {
           "title": "Form",
           "id": "form",
-          "filter": "form",
+          "model": "form",
           "plugins": {
             "da": {
-              "rows": 0,
-              "columns": 0
-            }
-          }
-        },
-        {
-          "title": "Form Source",
-          "id": "form-source",
-          "model": "form-source",
-          "plugins": {
-            "da": {
-              "rows": 1,
-              "columns": 1,
-              "fields": [
-                {
-                  "name": "formSheet",
-                  "selector": "div:nth-child(1)>a[href]"
-                },
-                {
-                  "name": "formSheetText",
-                  "selector": "div:nth-child(1)>a"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "title": "Form Submit URL",
-          "id": "form-submit-url",
-          "model": "form-submit-url",
-          "plugins": {
-            "da": {
-              "rows": 1,
-              "columns": 1,
-              "fields": [
-                {
-                  "name": "submitUrl",
-                  "selector": "div:nth-child(1)>a[href]"
-                },
-                {
-                  "name": "submitUrlText",
-                  "selector": "div:nth-child(1)>a"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "title": "Form Setting",
-          "id": "form-setting",
-          "model": "form-setting",
-          "plugins": {
-            "da": {
-              "rows": 1,
+              "rows": 15,
               "columns": 2,
               "fields": [
                 {
-                  "name": "key",
-                  "selector": "div:nth-child(1)"
+                  "name": "formSheet",
+                  "selector": "div:nth-child(1)>div>a[href]"
                 },
                 {
-                  "name": "value",
-                  "selector": "div:nth-child(2)"
+                  "name": "formSheetText",
+                  "selector": "div:nth-child(1)>div>a"
+                },
+                {
+                  "name": "submitUrl",
+                  "selector": "div:nth-child(2)>div>a[href]"
+                },
+                {
+                  "name": "submitUrlText",
+                  "selector": "div:nth-child(2)>div>a"
+                },
+                {
+                  "name": "submitEvent",
+                  "selector": "div:nth-child(3)>div:nth-child(2)"
+                },
+                {
+                  "name": "formId",
+                  "selector": "div:nth-child(4)>div:nth-child(2)"
+                },
+                {
+                  "name": "startEvent",
+                  "selector": "div:nth-child(5)>div:nth-child(2)"
+                },
+                {
+                  "name": "abandonEvent",
+                  "selector": "div:nth-child(6)>div:nth-child(2)"
+                },
+                {
+                  "name": "identity",
+                  "selector": "div:nth-child(7)>div:nth-child(2)"
+                },
+                {
+                  "name": "lookup",
+                  "selector": "div:nth-child(8)>div:nth-child(2)"
+                },
+                {
+                  "name": "formType",
+                  "selector": "div:nth-child(9)>div:nth-child(2)"
+                },
+                {
+                  "name": "successMessage",
+                  "selector": "div:nth-child(10)>div:nth-child(2)"
+                },
+                {
+                  "name": "redirect",
+                  "selector": "div:nth-child(11)>div:nth-child(2)"
+                },
+                {
+                  "name": "redirectDelay",
+                  "selector": "div:nth-child(12)>div:nth-child(2)"
+                },
+                {
+                  "name": "webhook",
+                  "selector": "div:nth-child(13)>div:nth-child(2)"
+                },
+                {
+                  "name": "webhookFormId",
+                  "selector": "div:nth-child(14)>div:nth-child(2)"
+                },
+                {
+                  "name": "buttonData",
+                  "selector": "div:nth-child(15)>div:nth-child(2)"
                 }
               ]
             }

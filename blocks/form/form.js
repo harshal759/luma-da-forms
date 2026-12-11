@@ -106,6 +106,36 @@ async function handleSubmit(form, config = {}) {
   }
 }
 
+// The settings rows in the order the Universal Editor model (ue/models/blocks/form.json) uses. They follow the
+// form sheet row and the submit URL row. A block added in the editor has empty name cells, so the names are
+// filled in here by position. A block with its names typed in (the older layout) is left as it is.
+const SETTING_KEYS = [
+  'submit-event',
+  'form-id',
+  'start-event',
+  'abandon-event',
+  'identity',
+  'lookup',
+  'form-type',
+  'success-message',
+  'redirect',
+  'redirect-delay',
+  'webhook',
+  'webhook-form-id',
+  'button-data',
+];
+
+function fillSettingNames(block) {
+  const rows = [...block.children];
+  if (rows.length < SETTING_KEYS.length + 2) return;
+  rows.slice(2).forEach((row, i) => {
+    const [nameCell, valueCell] = [...row.children];
+    if (nameCell && valueCell && !nameCell.textContent.trim() && !nameCell.querySelector('a')) {
+      nameCell.textContent = SETTING_KEYS[i];
+    }
+  });
+}
+
 export default async function decorate(block) {
   const links = [...block.querySelectorAll('a')].map((a) => a.href);
   // the form sheet is a .json link on this site (authored with the aem.page url, so match aem hosts too)
@@ -115,24 +145,13 @@ export default async function decorate(block) {
   const submitLink = links.find((link) => link !== formLink);
   if (!formLink) return;
 
+  fillSettingNames(block);
   const config = readBlockConfig(block);
   const form = await createForm(formLink, submitLink);
   // the authored rows (form sheet link, settings) stay in the page, hidden, so Universal Editor can still
   // select them. The settings were read above.
   [...block.children].forEach((row) => { row.hidden = true; });
   block.prepend(form);
-  if (config['alt-link']) {
-    // optional "or" divider and a second link below the form (for example Create an account)
-    const alt = document.createElement('div');
-    alt.className = 'form-alt';
-    alt.innerHTML = '<div class="form-alt-divider"><span>or</span></div>';
-    const link = document.createElement('a');
-    link.className = 'form-alt-link';
-    link.href = config['alt-link'];
-    link.textContent = config['alt-link-text'] || 'Continue';
-    alt.append(link);
-    block.append(alt);
-  }
   const tracking = trackForm(form, config, generatePayload);
 
   form.addEventListener('submit', (e) => {

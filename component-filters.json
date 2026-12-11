@@ -63,14 +63,6 @@
     ]
   },
   {
-    "id": "form",
-    "components": [
-      "form-source",
-      "form-submit-url",
-      "form-setting"
-    ]
-  },
-  {
     "id": "tabs",
     "components": [
       "tabs-item"
