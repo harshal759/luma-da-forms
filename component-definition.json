@@ -241,71 +241,71 @@
               "fields": [
                 {
                   "name": "formSheet",
-                  "selector": "div:nth-child(1)>div>a[href]"
+                  "selector": "div:nth-child(1)>div>p>a[href]"
                 },
                 {
                   "name": "formSheetText",
-                  "selector": "div:nth-child(1)>div>a"
+                  "selector": "div:nth-child(1)>div>p>a"
                 },
                 {
                   "name": "submitUrl",
-                  "selector": "div:nth-child(2)>div>a[href]"
+                  "selector": "div:nth-child(2)>div>p>a[href]"
                 },
                 {
                   "name": "submitUrlText",
-                  "selector": "div:nth-child(2)>div>a"
+                  "selector": "div:nth-child(2)>div>p>a"
                 },
                 {
                   "name": "submitEvent",
-                  "selector": "div:nth-child(3)>div:nth-child(2)"
+                  "selector": "div:nth-child(3)>div:nth-child(2)>p"
                 },
                 {
                   "name": "formId",
-                  "selector": "div:nth-child(4)>div:nth-child(2)"
+                  "selector": "div:nth-child(4)>div:nth-child(2)>p"
                 },
                 {
                   "name": "startEvent",
-                  "selector": "div:nth-child(5)>div:nth-child(2)"
+                  "selector": "div:nth-child(5)>div:nth-child(2)>p"
                 },
                 {
                   "name": "abandonEvent",
-                  "selector": "div:nth-child(6)>div:nth-child(2)"
+                  "selector": "div:nth-child(6)>div:nth-child(2)>p"
                 },
                 {
                   "name": "identity",
-                  "selector": "div:nth-child(7)>div:nth-child(2)"
+                  "selector": "div:nth-child(7)>div:nth-child(2)>p"
                 },
                 {
                   "name": "lookup",
-                  "selector": "div:nth-child(8)>div:nth-child(2)"
+                  "selector": "div:nth-child(8)>div:nth-child(2)>p"
                 },
                 {
                   "name": "formType",
-                  "selector": "div:nth-child(9)>div:nth-child(2)"
+                  "selector": "div:nth-child(9)>div:nth-child(2)>p"
                 },
                 {
                   "name": "successMessage",
-                  "selector": "div:nth-child(10)>div:nth-child(2)"
+                  "selector": "div:nth-child(10)>div:nth-child(2)>p"
                 },
                 {
                   "name": "redirect",
-                  "selector": "div:nth-child(11)>div:nth-child(2)"
+                  "selector": "div:nth-child(11)>div:nth-child(2)>p"
                 },
                 {
                   "name": "redirectDelay",
-                  "selector": "div:nth-child(12)>div:nth-child(2)"
+                  "selector": "div:nth-child(12)>div:nth-child(2)>p"
                 },
                 {
                   "name": "webhook",
-                  "selector": "div:nth-child(13)>div:nth-child(2)"
+                  "selector": "div:nth-child(13)>div:nth-child(2)>p"
                 },
                 {
                   "name": "webhookFormId",
-                  "selector": "div:nth-child(14)>div:nth-child(2)"
+                  "selector": "div:nth-child(14)>div:nth-child(2)>p"
                 },
                 {
                   "name": "buttonData",
-                  "selector": "div:nth-child(15)>div:nth-child(2)"
+                  "selector": "div:nth-child(15)>div:nth-child(2)>p"
                 }
               ]
             }
