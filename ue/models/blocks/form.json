@@ -6,7 +6,8 @@
       "model": "form",
       "plugins": {
         "da": {
-          "unsafeHTML": "<div><div></div><div></div></div><div><div></div><div></div></div><div><div><p>submit-event</p></div><div></div></div><div><div><p>form-id</p></div><div></div></div><div><div><p>start-event</p></div><div></div></div><div><div><p>abandon-event</p></div><div></div></div><div><div><p>identity</p></div><div></div></div><div><div><p>lookup</p></div><div></div></div><div><div><p>form-type</p></div><div></div></div><div><div><p>success-message</p></div><div></div></div><div><div><p>redirect</p></div><div></div></div><div><div><p>redirect-delay</p></div><div></div></div><div><div><p>webhook</p></div><div></div></div><div><div><p>webhook-form-id</p></div><div></div></div><div><div><p>button-data</p></div><div></div></div>",
+          "rows": 15,
+          "columns": 2,
           "fields": [
             {
               "name": "formSheet",
