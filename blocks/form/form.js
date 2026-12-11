@@ -117,7 +117,10 @@ export default async function decorate(block) {
 
   const config = readBlockConfig(block);
   const form = await createForm(formLink, submitLink);
-  block.replaceChildren(form);
+  // the authored rows (form sheet link, settings) stay in the page, hidden, so Universal Editor can still
+  // select them. The settings were read above.
+  [...block.children].forEach((row) => { row.hidden = true; });
+  block.prepend(form);
   if (config['alt-link']) {
     // optional "or" divider and a second link below the form (for example Create an account)
     const alt = document.createElement('div');

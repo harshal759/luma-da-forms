@@ -1,0 +1,148 @@
+{
+  "definitions": [
+    {
+      "title": "Form",
+      "id": "form",
+      "filter": "form",
+      "plugins": {
+        "da": {
+          "rows": 0,
+          "columns": 0
+        }
+      }
+    },
+    {
+      "title": "Form Source",
+      "id": "form-source",
+      "model": "form-source",
+      "plugins": {
+        "da": {
+          "rows": 1,
+          "columns": 1,
+          "fields": [
+            { "name": "formSheet", "selector": "div:nth-child(1)>a[href]" },
+            { "name": "formSheetText", "selector": "div:nth-child(1)>a" }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Form Submit URL",
+      "id": "form-submit-url",
+      "model": "form-submit-url",
+      "plugins": {
+        "da": {
+          "rows": 1,
+          "columns": 1,
+          "fields": [
+            { "name": "submitUrl", "selector": "div:nth-child(1)>a[href]" },
+            { "name": "submitUrlText", "selector": "div:nth-child(1)>a" }
+          ]
+        }
+      }
+    },
+    {
+      "title": "Form Setting",
+      "id": "form-setting",
+      "model": "form-setting",
+      "plugins": {
+        "da": {
+          "rows": 1,
+          "columns": 2,
+          "fields": [
+            { "name": "key", "selector": "div:nth-child(1)" },
+            { "name": "value", "selector": "div:nth-child(2)" }
+          ]
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "form-source",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "formSheet",
+          "label": "Form sheet URL",
+          "description": "The .json sheet that lists the fields, for example /forms/sign-in.json",
+          "required": true
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "formSheetText",
+          "label": "Form sheet link text",
+          "description": "Text of the link. It is hidden on the page; keep it the same as the URL."
+        }
+      ]
+    },
+    {
+      "id": "form-submit-url",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "submitUrl",
+          "label": "Submit URL",
+          "description": "Optional. The form posts its values here as JSON. Leave the form without this item to post nothing."
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "submitUrlText",
+          "label": "Submit URL link text",
+          "description": "Text of the link. It is hidden on the page; keep it the same as the URL."
+        }
+      ]
+    },
+    {
+      "id": "form-setting",
+      "fields": [
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "key",
+          "label": "Setting",
+          "required": true,
+          "options": [
+            { "name": "Submit event (Launch event fired on submit)", "value": "submit-event" },
+            { "name": "Form ID (sent to the data layer as form.action)", "value": "form-id" },
+            { "name": "Start event (fired when the form loads)", "value": "start-event" },
+            { "name": "Abandon event (fired if the visitor leaves)", "value": "abandon-event" },
+            { "name": "Identity (true stores the email as the Launch identity)", "value": "identity" },
+            { "name": "Lookup (set a data layer value from another field)", "value": "lookup" },
+            { "name": "Alt link (second link under the form)", "value": "alt-link" },
+            { "name": "Alt link text", "value": "alt-link-text" },
+            { "name": "Form type (registration, sign-in, join or checkout)", "value": "form-type" },
+            { "name": "Success message", "value": "success-message" },
+            { "name": "Redirect (page to open after a submit)", "value": "redirect" },
+            { "name": "Redirect delay (milliseconds)", "value": "redirect-delay" },
+            { "name": "Webhook (URL that gets a JSON POST)", "value": "webhook" },
+            { "name": "Webhook form ID", "value": "webhook-form-id" },
+            { "name": "Button data (sheet merged into the data layer)", "value": "button-data" }
+          ]
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "value",
+          "label": "Value",
+          "description": "Lookup format: a.b -> c.d: x=1, y=2",
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "form",
+      "components": [
+        "form-source",
+        "form-submit-url",
+        "form-setting"
+      ]
+    }
+  ]
+}
