@@ -7,7 +7,6 @@
 //   start-event | form-start                (optional)
 //   abandon-event | form-abandoned          (optional)
 //   success-message | Thank you. ...        (optional, shown as a popup)
-//   lookup | a.b -> c.d: x=1, y=2          (optional, sets c.d from the value of a.b, for example a shipping amount)
 //
 // Field names in the form sheet: every named field is sent to the data layer, except sensitive ones.
 //   person.name.firstName   a name with a dot is a nested data layer path
@@ -55,22 +54,6 @@ function dataLayerPath(name) {
   return SENSITIVE_FIELD.test(name) ? null : name;
 }
 
-function getNested(obj, path) {
-  return path.split('.').reduce((current, part) => current?.[part], obj);
-}
-
-/** "a.b -> c.d: x=1, y=2" sets c.d to the number paired with the value of a.b. */
-function applyLookup(updates, lookup) {
-  if (!lookup || !lookup.includes('->')) return;
-  const [from, rest] = lookup.split('->');
-  const [to, pairs] = (rest || '').split(':');
-  const value = getNested(updates, from.trim());
-  if (value === undefined || !to || !pairs) return;
-  const match = pairs.split(',').map((pair) => pair.split('=').map((x) => x.trim()))
-    .find(([key]) => key === value);
-  if (match && match[1] !== undefined) setNested(updates, to.trim(), Number(match[1]));
-}
-
 /**
  * Turns { 'person.name.firstName': 'Jo' } into { person: { name: { firstName: 'Jo' } } }.
  * A name is a data layer path. Sensitive names, such as a password, are skipped.
@@ -89,7 +72,6 @@ function toDataLayerUpdates(form, payload, config) {
     const path = isFlag(box.name, box.value) ? dataLayerPath(box.name) : null;
     if (path) setNested(updates, path, box.checked);
   });
-  applyLookup(updates, config.lookup);
   return Object.keys(updates).length ? updates : null;
 }
 
