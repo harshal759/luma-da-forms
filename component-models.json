@@ -370,23 +370,9 @@
       {
         "component": "text",
         "valueType": "string",
-        "name": "formSheetText",
-        "label": "Form sheet link text",
-        "description": "Text of the link (hidden on the page). Keep it the same as the URL."
-      },
-      {
-        "component": "text",
-        "valueType": "string",
         "name": "submitUrl",
         "label": "Submit URL",
         "description": "Optional. The form posts its values here as JSON. Leave empty to post nothing."
-      },
-      {
-        "component": "text",
-        "valueType": "string",
-        "name": "submitUrlText",
-        "label": "Submit URL link text",
-        "description": "Text of the link (hidden on the page). Keep it the same as the URL."
       },
       {
         "component": "text",

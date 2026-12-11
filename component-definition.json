@@ -265,16 +265,8 @@
                   "selector": "div:nth-child(1)>div>p>a[href]"
                 },
                 {
-                  "name": "formSheetText",
-                  "selector": "div:nth-child(1)>div>p>a"
-                },
-                {
                   "name": "submitUrl",
                   "selector": "div:nth-child(2)>div>p>a[href]"
-                },
-                {
-                  "name": "submitUrlText",
-                  "selector": "div:nth-child(2)>div>p>a"
                 },
                 {
                   "name": "submitEvent",
