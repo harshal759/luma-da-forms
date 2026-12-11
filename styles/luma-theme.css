@@ -261,40 +261,118 @@ body.luma-theme .form.sign-in button {
   box-shadow: 0 2px 8px rgb(40 116 240 / 20%);
 }
 
-body.luma-theme .form.sign-in .form-alt-link {
-  font-weight: 600;
-}
-
 body.luma-theme main .section:has(.form.sign-in) {
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  align-items: start;
   max-width: none;
   margin: 0;
   padding: 24px 0 0;
 }
 
-body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper {
-  flex: 0 0 40%;
-  max-width: 40%;
+body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper:has(picture) {
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  max-width: none;
   margin: 0;
   padding: 0;
 }
 
-body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper p {
+body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper:has(picture) p {
   margin: 0;
 }
 
-body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper picture,
-body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper img {
+body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper:has(picture) picture,
+body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper:has(picture) img {
   display: block;
   width: 100%;
 }
 
 body.luma-theme main .section:has(.form.sign-in) > .form-wrapper {
-  flex: 1;
+  grid-row: 1;
+  grid-column: 2;
   min-width: 0;
   margin: 0;
   padding: 0 24px;
+}
+
+/*
+ * The link under the sign-in form (for example "Create an account"): a plain paragraph with a link, added
+ * below the Form block in the same section. It is drawn as the lower part of the card: the "or" divider
+ * and an outlined button.
+ */
+body.luma-theme main .section:has(.form.sign-in) > .form-wrapper ~ .default-content-wrapper {
+  grid-row: 2;
+  grid-column: 2;
+  min-width: 0;
+  margin: 0;
+  padding: 0 24px;
+}
+
+body.luma-theme main .section:has(.form.sign-in) > .form-wrapper:has(+ .default-content-wrapper) .form.sign-in {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+
+body.luma-theme main .section:has(.form.sign-in) > .form-wrapper ~ .default-content-wrapper > p {
+  --link-color: #2874f0;
+  --light-color: #e2e8f0;
+  --dark-color-opacity: #64748b;
+
+  box-sizing: border-box;
+  display: flow-root;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto 60px;
+  padding: 0 40px 60px;
+  border-radius: 0 0 12px 12px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 8%);
+  clip-path: inset(0 -40px -40px);
+}
+
+body.luma-theme main .section:has(.form.sign-in) > .form-wrapper ~ .default-content-wrapper > p::before {
+  content: 'or';
+  display: block;
+  margin: 28px 0 16px;
+  background: linear-gradient(
+    to right,
+    var(--light-color) calc(50% - 28px),
+    transparent calc(50% - 28px),
+    transparent calc(50% + 28px),
+    var(--light-color) calc(50% + 28px)
+  ) center / 100% 1px no-repeat;
+  color: var(--dark-color-opacity);
+  font-size: var(--body-font-size-s);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+body.luma-theme main .section:has(.form.sign-in) > .form-wrapper ~ .default-content-wrapper > p a {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 16px 32px;
+  border: 2px solid var(--link-color);
+  border-radius: 6px;
+  color: var(--link-color);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+body.luma-theme main .section:has(.form.sign-in) > .form-wrapper ~ .default-content-wrapper > p a:hover {
+  background: var(--link-color);
+  color: var(--background-color);
+  text-decoration: none;
+}
+
+body.luma-theme main .section:has(.form.sign-in) > .form-wrapper ~ .default-content-wrapper > p a::after {
+  content: none;
 }
 
 @media (width <= 768px) {
@@ -303,7 +381,7 @@ body.luma-theme main .section:has(.form.sign-in) > .form-wrapper {
     padding-top: 0;
   }
 
-  body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper {
+  body.luma-theme main .section:has(.form.sign-in) > .default-content-wrapper:has(picture) {
     max-width: none;
   }
 
@@ -315,6 +393,22 @@ body.luma-theme main .section:has(.form.sign-in) > .form-wrapper {
     margin: 40px auto;
     padding: 40px 24px;
     border-radius: 8px;
+  }
+
+  body.luma-theme main .section:has(.form.sign-in) > .form-wrapper:has(+ .default-content-wrapper) .form.sign-in {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-radius: 8px 8px 0 0;
+  }
+
+  body.luma-theme main .section:has(.form.sign-in) > .form-wrapper ~ .default-content-wrapper {
+    padding: 0 20px;
+  }
+
+  body.luma-theme main .section:has(.form.sign-in) > .form-wrapper ~ .default-content-wrapper > p {
+    margin-bottom: 40px;
+    padding: 0 24px 40px;
+    border-radius: 0 0 8px 8px;
   }
 
   body.luma-theme .form.sign-in .heading-wrapper h2 {

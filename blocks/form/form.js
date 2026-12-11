@@ -118,18 +118,6 @@ export default async function decorate(block) {
   if (config['success-message']) form.dataset.successMessage = config['success-message'];
   if (config.redirect) form.dataset.confirmation = config.redirect;
   block.replaceChildren(form);
-  if (config['alt-link']) {
-    // optional "or" divider and a second link below the form (for example Create an account)
-    const alt = document.createElement('div');
-    alt.className = 'form-alt';
-    alt.innerHTML = '<div class="form-alt-divider"><span>or</span></div>';
-    const link = document.createElement('a');
-    link.className = 'form-alt-link';
-    link.href = config['alt-link'];
-    link.textContent = config['alt-link-text'] || 'Continue';
-    alt.append(link);
-    block.append(alt);
-  }
   const tracking = trackForm(form, config, generatePayload);
 
   form.addEventListener('submit', (e) => {
