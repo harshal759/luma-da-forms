@@ -301,65 +301,6 @@ main .form a.button.secondary:any-link {
   filter: brightness(0.97);
 }
 
-/* ---- the "or" divider and the alternative link under the form ---- */
-
-.form .form-alt {
-  margin-top: 28px;
-  text-align: center;
-}
-
-.form .form-alt-divider {
-  position: relative;
-  margin: 24px 0 16px;
-  text-align: center;
-}
-
-.form .form-alt-divider::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 0;
-  left: 0;
-  height: 1px;
-  background: var(--light-color);
-}
-
-.form .form-alt-divider span {
-  position: relative;
-  display: inline-block;
-  padding: 0 16px;
-  background: var(--background-color);
-  color: var(--dark-color-opacity);
-  font-size: var(--body-font-size-s);
-  text-transform: uppercase;
-}
-
-.form .form-alt-link {
-  box-sizing: border-box;
-  display: inline-block;
-  width: 100%;
-  padding: var(--form-button-padding);
-  border: 2px solid var(--link-color);
-  border-radius: var(--form-button-radius);
-  color: var(--link-color);
-  font-size: 15px;
-  font-weight: 700;
-  text-align: center;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.form .form-alt-link:hover {
-  background: var(--link-color);
-  color: var(--background-color);
-  text-decoration: none;
-}
-
-.form .form-alt-link::after {
-  content: none;
-}
-
 /* ---- success popup (shown after a submit when the block has a success-message row) ---- */
 
 .form-success-overlay {
