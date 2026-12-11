@@ -93,7 +93,6 @@ const SETTING_KEYS = [
   'start-event',
   'abandon-event',
   'identity',
-  'lookup',
   'form-type',
   'success-message',
   'redirect',
