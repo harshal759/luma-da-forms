@@ -1,6 +1,6 @@
 import createField from './form-fields.js';
 import { readBlockConfig, trackForm } from '../../scripts/aep-form.js';
-import { runPostSubmit } from '../../scripts/form-post-submit.js';
+import { runPostSubmit, showSuccessToast } from '../../scripts/form-post-submit.js';
 
 async function createForm(formHref, submitHref) {
   const { pathname } = new URL(formHref);
@@ -45,28 +45,6 @@ function generatePayload(form) {
   return payload;
 }
 
-function showSuccessPopup(message) {
-  const overlay = document.createElement('div');
-  overlay.className = 'form-success-overlay';
-  overlay.setAttribute('aria-live', 'polite');
-  const popup = document.createElement('div');
-  popup.className = 'form-success-popup';
-  const icon = document.createElement('span');
-  icon.className = 'form-success-icon';
-  icon.setAttribute('aria-hidden', 'true');
-  const text = document.createElement('p');
-  text.className = 'form-success-text';
-  text.textContent = message;
-  popup.append(icon, text);
-  overlay.append(popup);
-  document.body.append(overlay);
-  requestAnimationFrame(() => overlay.classList.add('visible'));
-  setTimeout(() => {
-    overlay.classList.remove('visible');
-    setTimeout(() => overlay.remove(), 300);
-  }, 3500);
-}
-
 async function handleSubmit(form, config = {}) {
   if (form.getAttribute('data-submitting') === 'true') return;
 
@@ -92,7 +70,7 @@ async function handleSubmit(form, config = {}) {
       // a confirmation page set in the form sheet still counts as the redirect
       const settings = { ...config, redirect: config.redirect || form.dataset.confirmation || '' };
       const { message } = await runPostSubmit({ config: settings, values: payload });
-      if (message) showSuccessPopup(message);
+      showSuccessToast(message);
     } else {
       const error = await response.text();
       throw new Error(error);
