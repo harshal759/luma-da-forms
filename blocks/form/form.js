@@ -89,7 +89,10 @@ async function handleSubmit(form) {
     if (response.ok) {
       if (form.dataset.successMessage) showSuccessPopup(form.dataset.successMessage);
       if (form.dataset.confirmation) {
-        window.location.href = form.dataset.confirmation;
+        // with a message the page changes once it has been read
+        const go = () => { window.location.href = form.dataset.confirmation; };
+        if (form.dataset.successMessage) setTimeout(go, 2000);
+        else go();
       }
     } else {
       const error = await response.text();
@@ -116,6 +119,7 @@ export default async function decorate(block) {
   const config = readBlockConfig(block);
   const form = await createForm(formLink, submitLink);
   if (config['success-message']) form.dataset.successMessage = config['success-message'];
+  // the page to open after a submit (a confirmation page set in the form sheet works too)
   if (config.redirect) form.dataset.confirmation = config.redirect;
   block.replaceChildren(form);
   const tracking = trackForm(form, config, generatePayload);
